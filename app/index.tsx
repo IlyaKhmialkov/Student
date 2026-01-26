@@ -13,7 +13,7 @@ import { ICheckUserResponse } from '../src/types/serverAPITypes';
 
 // import Login from './src/pages/Login/Login';
 // import Registration from './src/pages/Registration/Registration';
-// import MainRouter from './components/MainRouter/MainRouter';
+import MainRouter from '../src/components/MainRouter/MainRouter';
 
 import { COLORS } from '../src/constants/theme';
 // import routes from './constants/routes';
@@ -30,7 +30,7 @@ const HelloWorldScreen = () => {
   );
 };
 
-function navigation() {
+function Index() {
   const dispatch = useAppDispatch();
   const isAuth = useAppSelector((state) => state.userReducer.isAuthorized);
 
@@ -57,14 +57,9 @@ function navigation() {
   return (
     <View style={styles.main}>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {isAuth ? (
-          // === ЕСЛИ АВТОРИЗОВАН ===
-          // Показываем только основной контент.
-          // <Stack.Screen name="Main" component={MainRouter} />
-          <></>
+        {isAuth || true ? ( // TODO remove || true
+          <Stack.Screen name="Main" component={MainRouter} />
         ) : (
-          // === ЕСЛИ НЕ АВТОРИЗОВАН ===
-          // Показываем только экраны входа
           <>
             {/* <Stack.Screen name={routes.login} component={Login} />
               <Stack.Screen name={routes.registration} component={Registration} /> */}
@@ -120,4 +115,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default navigation;
+export default Index;

@@ -1,5 +1,5 @@
 class ImageAPI {
-  private baseUrl = 'http://localhost:5000';
+  private baseUrl = 'https://9l414r4x-5000.euw.devtunnels.ms';
 
   getImage(image: string) {
     return `${this.baseUrl}/${image}`;

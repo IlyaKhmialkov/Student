@@ -18,7 +18,7 @@ import {
 import storageAPI from './storageAPI';
 
 class ServerAPI {
-  private baseUrl = 'http://localhost:5000/api';
+  private baseUrl = 'https://9l414r4x-5000.euw.devtunnels.ms/api';
 
   private api = axios.create({
     baseURL: this.baseUrl,
