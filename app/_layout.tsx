@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { Slot } from 'expo-router';
+import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useCallback } from 'react';
 import { StatusBar, StyleSheet, View } from 'react-native';
@@ -42,7 +42,12 @@ export default function RootLayout() {
             barStyle="dark-content"
             backgroundColor={COLORS.bgPrimary}
           />
-          <Slot />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: COLORS.bgPrimary },
+            }}
+          />
         </View>
       </SafeAreaProvider>
     </Provider>

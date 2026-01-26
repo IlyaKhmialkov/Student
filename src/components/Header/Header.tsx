@@ -1,34 +1,15 @@
 import { COLORS, FONTS, RADIUS, SPACING } from '@/src/constants/theme';
 import { LinearGradient } from 'expo-linear-gradient';
-import React, { useCallback, useEffect, useState } from 'react';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BurgerMenu from '../BurgerMenu/BurgerMenu';
 import BurgerMenuButton from '../BurgerMenuButton/BurgerMenuButton';
 
 const Header = () => {
-  const [currentWindowWidth, setCurrentWindowWidth] = useState(
-    Dimensions.get('window').width,
-  );
   const [isBurgerMenuOpened, setIsBurgerMenuOpened] = useState(false);
 
-  const burgerMenuAppearance = 768;
-
-  useEffect(() => {
-    const subscription = Dimensions.addEventListener('change', ({ window }) => {
-      setCurrentWindowWidth(window.width);
-    });
-    return () => subscription?.remove();
-  }, []);
-
-  useEffect(() => {
-    setIsBurgerMenuOpened(false);
-  }, [currentWindowWidth]);
-
-  const handleToggleBurgerMenu = (
-    event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
-  ) => {
-    event.stopPropagation();
+  const handleToggleBurgerMenu = () => {
     toggleBurgerMenu();
   };
 
@@ -46,14 +27,12 @@ const Header = () => {
       <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
         <View style={styles.wrapper}>
           <View style={styles.appName_wrapper}>
-            <Text style={styles.appNameText}>movie-map</Text>
+            <Text style={styles.appNameText}>Movie-Map</Text>
           </View>
-          {currentWindowWidth < burgerMenuAppearance && (
-            <BurgerMenuButton
-              isBurgerMenuOpened={isBurgerMenuOpened}
-              handleOpenBurgerMenu={handleToggleBurgerMenu}
-            />
-          )}
+          <BurgerMenuButton
+            isBurgerMenuOpened={isBurgerMenuOpened}
+            handleOpenBurgerMenu={handleToggleBurgerMenu}
+          />
           <BurgerMenu
             toggleBurgerMenu={toggleBurgerMenu}
             isBurgerMenuOpened={isBurgerMenuOpened}

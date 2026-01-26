@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { useDispatch } from 'react-redux';
 import Item from '../../../src/components/Item/Item';
-// import Pagination from '../../../src/components/Pagination/Pagination';
+import Pagination from '../../../src/components/Pagination/Pagination';
 // import SearchForm from '../../../src/components/SearchForm/SearchForm';
 // import Sorting from '../../../src/components/Sorting/Sorting';
 import routes from '../../../src/constants/routes';
@@ -121,18 +121,6 @@ const Movies = () => {
     </View>
   );
 
-  const renderFooter = () => {
-    if (!movies?.pagination) return null;
-    return (
-      <View style={styles.paginationWrapper}>
-        {/* <Pagination
-          pagination={movies.pagination}
-          handleChangePage={handleChangePage}
-        /> */}
-      </View>
-    );
-  };
-
   return (
     <View style={styles.movies_page}>
       <FlatList
@@ -142,7 +130,6 @@ const Movies = () => {
         contentContainerStyle={styles.wrapper}
         columnWrapperStyle={styles.columnWrapper}
         ListHeaderComponent={renderHeader}
-        ListFooterComponent={renderFooter}
         ListEmptyComponent={
           isLoading ? (
             <ActivityIndicator size="large" color={COLORS.secondary} />
@@ -163,6 +150,12 @@ const Movies = () => {
           </View>
         )}
       />
+      {movies?.pagination && (
+        <Pagination
+          pagination={movies?.pagination}
+          handleChangePage={handleChangePage}
+        />
+      )}
     </View>
   );
 };
@@ -173,7 +166,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bgPrimary,
   },
   wrapper: {
-    paddingVertical: 60,
+    paddingVertical: 20,
     paddingHorizontal: 20,
   },
   header: {
@@ -187,10 +180,6 @@ const styles = StyleSheet.create({
   sortingWrapper: {
     zIndex: 10,
     marginVertical: 10,
-  },
-  paginationWrapper: {
-    marginTop: 20,
-    paddingBottom: 40,
   },
   columnWrapper: {
     justifyContent: 'space-between',

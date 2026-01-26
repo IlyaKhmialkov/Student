@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <View style={styles.footer}>
       <View style={styles.wrapper}>
-        <Text style={styles.appName}>movie-map</Text>
+        <Text style={styles.appName}>Movie-Map</Text>
         <View style={styles.info}>
           <Text style={styles.author}>Ilya Khmialkov & Arthur Iorbalidi</Text>
         </View>
@@ -22,26 +22,25 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     padding: SPACING.large,
-    minHeight: 127,
+    minHeight: 80,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 30,
-    flexDirection: 'column',
   },
   appName: {
-    fontSize: FONTS.sizeSubheading,
+    fontSize: FONTS.sizeCaptionMedium,
     fontWeight: 'bold',
     color: COLORS.primary,
   },
   info: {
+    maxWidth: '60%',
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 20,
+    justifyContent: 'flex-end',
   },
   author: {
-    fontSize: FONTS.sizeCaptionSmall,
+    fontSize: FONTS.sizeBase,
     color: COLORS.primary,
-    textAlign: 'center',
+    textAlign: 'right',
   },
 });
 

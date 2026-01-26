@@ -1,9 +1,6 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
-
 import routes from '../../constants/routes';
-import { COLORS } from '../../constants/theme';
 
 // import Account from '../../pages/Account/Account';
 // import Actors from '../../pages/Actors/Actors';
@@ -12,91 +9,60 @@ import { COLORS } from '../../constants/theme';
 // import DetailedMovie from '../../pages/DetailedMovie/DetailedMovie';
 // import Directors from '../../pages/Directors/Directors';
 // import Favorites from '../../pages/Favorites/Favorites';
+import MainLayout from '@/src/layouts/MainLayout/MainLayout';
 import Movies from '../../../app/pages/Movies/Movies';
 
-const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
-const BottomNavigation = () => {
+const ProtectedStack = () => {
   return (
-    <Tab.Navigator
-      initialRouteName={routes.movies}
-      screenOptions={{
-        headerShown: true,
-        headerStyle: { backgroundColor: COLORS.bgPrimary },
-        headerTintColor: COLORS.primary,
-        tabBarStyle: {
-          backgroundColor: COLORS.bgSecondary,
-          borderTopColor: 'transparent',
-          elevation: 5,
-          height: 60,
-          paddingBottom: 10,
-        },
-        tabBarActiveTintColor: COLORS.secondaryActive,
-        tabBarInactiveTintColor: '#999',
-      }}
-    >
-      <Tab.Screen
-        name={routes.movies}
-        component={Movies}
-        options={{ title: 'Фильмы' }}
-      />
-      {/* <Tab.Screen
-        name={routes.actors}
-        component={Actors}
-        options={{ title: 'Актеры' }}
-      />
-      <Tab.Screen
-        name={routes.directors}
-        component={Directors}
-        options={{ title: 'Режиссеры' }}
-      />
-      <Tab.Screen
-        name={routes.favorites}
-        component={Favorites}
-        options={{ title: 'Избранное' }}
-      />
-      <Tab.Screen
-        name={routes.account}
-        component={Account}
-        options={{ title: 'Профиль' }}
-      /> */}
-    </Tab.Navigator>
+    <MainLayout>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name={routes.movies} component={Movies} />
+        <Stack.Screen
+          name={routes.actors}
+          // component={Actors}
+          component={Movies}
+        />
+        <Stack.Screen
+          name={routes.directors}
+          // component={Directors}
+          component={Movies}
+        />
+        <Stack.Screen
+          name={routes.account}
+          // component={Account}
+          component={Movies}
+        />
+        <Stack.Screen
+          name={routes.detailedMovie}
+          component={Movies}
+          // component={DetailedMovie}
+        />
+        <Stack.Screen
+          name={routes.favorites}
+          component={Movies}
+          // component={Favorites}
+        />
+        <Stack.Screen
+          name={routes.detailedActor}
+          component={Movies}
+          // component={DetailedActor}
+        />
+        <Stack.Screen
+          name={routes.detailedDirector}
+          component={Movies}
+          // component={DetailedDirector}
+        />
+      </Stack.Navigator>
+    </MainLayout>
   );
 };
 
 const MainRouter = () => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="HomeTabs" component={BottomNavigation} />
-
-      {/* <Stack.Screen
-        name={routes.detailedMovie}
-        component={DetailedMovie}
-        options={{
-          headerShown: true,
-          title: 'О фильме',
-          headerBackTitle: 'Назад',
-        }}
-      />
-      <Stack.Screen
-        name={routes.detailedActor}
-        component={DetailedActor}
-        options={{
-          headerShown: true,
-          title: 'Об актере',
-          headerBackTitle: 'Назад',
-        }}
-      />
-      <Stack.Screen
-        name={routes.detailedDirector}
-        component={DetailedDirector}
-        options={{
-          headerShown: true,
-          title: 'О режиссере',
-          headerBackTitle: 'Назад',
-        }}
-      /> */}
+      <Stack.Screen name="App" component={ProtectedStack} />
     </Stack.Navigator>
   );
 };
