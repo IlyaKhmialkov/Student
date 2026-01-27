@@ -1,8 +1,8 @@
-class ImageAPI {
-  private baseUrl = 'https://9l414r4x-5000.euw.devtunnels.ms';
+import { apiPath } from '../constants/serverApiPath';
 
+class ImageAPI {
   getImage(image: string) {
-    return `${this.baseUrl}/${image}`;
+    return `${apiPath}/${image}`;
   }
 }
 

@@ -15,13 +15,12 @@ import {
   IUpdateUserDto,
 } from '../types/serverAPITypes';
 
+import { apiPath } from '../constants/serverApiPath';
 import storageAPI from './storageAPI';
 
 class ServerAPI {
-  private baseUrl = 'https://9l414r4x-5000.euw.devtunnels.ms/api';
-
   private api = axios.create({
-    baseURL: this.baseUrl,
+    baseURL: `${apiPath}/api`,
     headers: {
       'Content-Type': 'application/json',
     },

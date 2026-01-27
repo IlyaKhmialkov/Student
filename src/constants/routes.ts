@@ -6,6 +6,7 @@ const routes = {
   login: '/login',
   registration: '/registration',
   account: '/account',
+  welcome: '/welcome',
 } as const;
 
 export default routes;
