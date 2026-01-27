@@ -64,12 +64,11 @@ function Index() {
     );
   }
 
-  if (isAuth || true) {
-    // TODO remove || true when login and registration pages are ready
+  if (isAuth) {
     return <Redirect href={routes.welcome} />;
   }
 
-  // return <Redirect href="/login" />;
+  return <Redirect href={routes.login} />;
 }
 
 const styles = StyleSheet.create({

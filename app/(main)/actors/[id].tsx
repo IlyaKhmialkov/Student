@@ -72,7 +72,7 @@ const DetailedActor = () => {
   };
 
   const unathorizedCallback = () => {
-    // router.push(routes.login);
+    router.push(routes.login);
   };
 
   const errorCallback = (message: string) => {

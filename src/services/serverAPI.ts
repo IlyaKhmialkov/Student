@@ -21,10 +21,23 @@ import storageAPI from './storageAPI';
 class ServerAPI {
   private api = axios.create({
     baseURL: `${apiPath}/api`,
+    timeout: 15000,
     headers: {
       'Content-Type': 'application/json',
+      Accept: 'application/json',
+      'X-Tunnel-Skip-Anti-Phishing-Page': '1',
     },
   });
+
+  private async getAuthHeader() {
+    try {
+      const token = await storageAPI.get('token');
+      return token ? { Authorization: `Bearer ${token}` } : {};
+    } catch (e) {
+      console.error('Error reading token:', e);
+      return {};
+    }
+  }
 
   async register(
     userDto: ICreateUserDto,
@@ -38,6 +51,10 @@ class ServerAPI {
         email: userDto.email,
         password: userDto.password,
       });
+
+      if (response.data.token) {
+        await this.setToken(response.data.token);
+      }
 
       successCallback?.(response.data);
     } catch (error) {
@@ -60,6 +77,10 @@ class ServerAPI {
         password: userDto.password,
       });
 
+      if (response.data.token) {
+        await this.setToken(response.data.token);
+      }
+
       successCallback?.(response.data);
     } catch (error) {
       if ((error as IErrorResponse).response) {
@@ -77,7 +98,7 @@ class ServerAPI {
     errorCallback?: (message?: string) => void,
   ) {
     try {
-      const token = this.getToken();
+      const headers = await this.getAuthHeader();
 
       const response = await this.api.patch(
         `users/${id}`,
@@ -90,11 +111,7 @@ class ServerAPI {
             ? { oldPassword: userDto.oldPassword }
             : {}),
         },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+        { headers },
       );
 
       successCallback?.(response.data);
@@ -109,13 +126,9 @@ class ServerAPI {
 
   async checkUser(callback?: (response: ICheckUserResponse) => void) {
     try {
-      const token = this.getToken();
+      const headers = await this.getAuthHeader();
 
-      const response = await this.api.get('auth/check', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await this.api.get('auth/check', { headers });
 
       callback?.({ isAuthorized: true, user: response.data });
     } catch {
@@ -129,26 +142,19 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.post(
         `users/favorites/movie/${id}`,
         {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+        { headers },
       );
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
@@ -159,22 +165,17 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.delete(`users/favorites/movie/${id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
@@ -185,26 +186,19 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.post(
         `users/favorites/actor/${id}`,
         {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+        { headers },
       );
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
@@ -215,22 +209,17 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.delete(`users/favorites/actor/${id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
@@ -241,26 +230,19 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.post(
         `users/favorites/director/${id}`,
         {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+        { headers },
       );
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
@@ -271,28 +253,23 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.delete(`users/favorites/director/${id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
 
       successCallback?.(id);
-
       return response;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
-
       return e;
     }
   }
 
-  logout() {
-    storageAPI.remove('token');
+  async logout() {
+    await storageAPI.remove('token');
   }
 
   async getMovies(params: ISearch): Promise<IMoviesResponse> {
@@ -305,7 +282,6 @@ class ServerAPI {
         limit: params.limit,
       },
     });
-
     return response.data;
   }
 
@@ -315,7 +291,6 @@ class ServerAPI {
   ): Promise<IMovie | undefined> {
     try {
       const response = await this.api.get(`movies/${id}`);
-
       return response.data;
     } catch {
       errorCallback?.('Nothing was found');
@@ -332,7 +307,6 @@ class ServerAPI {
         limit: params.limit,
       },
     });
-
     return response.data;
   }
 
@@ -342,7 +316,6 @@ class ServerAPI {
   ): Promise<IActor | undefined> {
     try {
       const response = await this.api.get(`actors/${id}`);
-
       return response.data;
     } catch {
       errorCallback?.('Nothing was found');
@@ -359,7 +332,6 @@ class ServerAPI {
         limit: params.limit,
       },
     });
-
     return response.data;
   }
 
@@ -369,7 +341,6 @@ class ServerAPI {
   ): Promise<IDirector | undefined> {
     try {
       const response = await this.api.get(`directors/${id}`);
-
       return response.data;
     } catch {
       errorCallback?.('Nothing was found');
@@ -380,17 +351,13 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ): Promise<IMovie[] | undefined> {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('users/favorites/movies', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -400,17 +367,13 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ): Promise<IActor[] | undefined> {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('users/favorites/actors', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -420,17 +383,13 @@ class ServerAPI {
     unathorizedCallback?: () => void,
   ): Promise<IDirector[] | undefined> {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('users/favorites/directors', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -438,18 +397,14 @@ class ServerAPI {
 
   async getFavoriteMoviesReportPdf(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/movies/pdf', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -457,18 +412,14 @@ class ServerAPI {
 
   async getFavoriteMoviesReportDocx(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/movies/docx', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -476,18 +427,14 @@ class ServerAPI {
 
   async getFavoriteActorsReportPdf(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/actors/pdf', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -495,18 +442,14 @@ class ServerAPI {
 
   async getFavoriteActorsReportDocx(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/actors/docx', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -514,18 +457,14 @@ class ServerAPI {
 
   async getFavoriteDirectorsReportPdf(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/directors/pdf', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
@@ -533,29 +472,25 @@ class ServerAPI {
 
   async getFavoriteDirectorsReportDocx(unathorizedCallback?: () => void) {
     try {
-      const token = this.getToken();
-
+      const headers = await this.getAuthHeader();
       const response = await this.api.get('reports/favorites/directors/docx', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers,
         responseType: 'blob',
       });
-
       return response.data;
     } catch (e) {
-      if ((e as IErrorResponse).status === 401) {
+      if ((e as any)?.response?.status === 401) {
         unathorizedCallback?.();
       }
     }
   }
 
-  getToken() {
-    return storageAPI.get('token');
+  async getToken() {
+    return await storageAPI.get('token');
   }
 
-  setToken(token: string) {
-    storageAPI.set('token', token);
+  async setToken(token: string) {
+    await storageAPI.set('token', token);
   }
 }
 

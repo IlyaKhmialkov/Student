@@ -112,14 +112,14 @@ export default function WelcomeScreen() {
       <View style={styles.buttonContainer}>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => router.replace(routes.movies as any)}
+          onPress={() => router.replace(routes.movies)}
         >
           <Text style={styles.buttonText}>Get Started</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.textLink}
-          onPress={() => router.push(routes.login as any)}
+          onPress={() => router.push(routes.login)}
         >
           <Text style={styles.textLinkContent}>Log In</Text>
         </TouchableOpacity>

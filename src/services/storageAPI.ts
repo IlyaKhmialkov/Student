@@ -1,12 +1,26 @@
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
+
 class StorageAPI {
-  get(key: string) {
-    return localStorage.getItem(key);
+  async get(key: string): Promise<string | null> {
+    if (Platform.OS === 'web') {
+      return localStorage.getItem(key);
+    }
+    return await SecureStore.getItemAsync(key);
   }
-  set(key: string, value: string) {
-    localStorage.setItem(key, value);
+  async set(key: string, value: string) {
+    if (Platform.OS === 'web') {
+      localStorage.setItem(key, value);
+    } else {
+      await SecureStore.setItemAsync(key, value);
+    }
   }
-  remove(key: string) {
-    localStorage.removeItem(key);
+  async remove(key: string) {
+    if (Platform.OS === 'web') {
+      localStorage.removeItem(key);
+    } else {
+      await SecureStore.deleteItemAsync(key);
+    }
   }
 }
 

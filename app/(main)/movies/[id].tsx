@@ -62,7 +62,7 @@ const DetailedMovie = () => {
   };
 
   const unathorizedCallback = () => {
-    // router.push(routes.login);
+    router.push(routes.login);
   };
 
   const errorCallback = (message: string) => {
@@ -83,7 +83,7 @@ const DetailedMovie = () => {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace(routes.movies as any);
+      router.replace(routes.movies);
     }
   };
 

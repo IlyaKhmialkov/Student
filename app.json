@@ -23,7 +23,10 @@
       "output": "static",
       "favicon": "./assets/favicon.png"
     },
-    "assetBundlePatterns": ["assets/fonts/*", "assets/icons/*"],
+    "assetBundlePatterns": [
+      "assets/fonts/*",
+      "assets/icons/*"
+    ],
     "plugins": [
       "expo-router",
       [
@@ -54,7 +57,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
