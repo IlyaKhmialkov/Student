@@ -36,6 +36,7 @@ const Pagination = ({ pagination, handleChangePage }: IProps) => {
             <Image
               source={images.arrowBack}
               style={styles.arrowIcon}
+              tintColor={COLORS.primary}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -63,6 +64,7 @@ const Pagination = ({ pagination, handleChangePage }: IProps) => {
             <Image
               source={images.arrowForward}
               style={styles.arrowIcon}
+              tintColor={COLORS.primary}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -94,7 +96,6 @@ const styles = StyleSheet.create({
   arrowIcon: {
     width: 20,
     height: 20,
-    tintColor: COLORS.primary,
   },
 });
 

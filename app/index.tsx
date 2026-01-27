@@ -1,39 +1,20 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { Redirect } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import routes from '../src/constants/routes';
+import { COLORS } from '../src/constants/theme';
 import useAppDispatch from '../src/hooks/useAppDispatch';
 import useAppSelector from '../src/hooks/useAppSelector';
+import serverAPI from '../src/services/serverAPI';
 import {
   changeIsAuthorized,
   changeUserInfo,
 } from '../src/store/slices/userSlice';
-
-import serverAPI from '../src/services/serverAPI';
 import { ICheckUserResponse } from '../src/types/serverAPITypes';
-
-// import Login from './src/pages/Login/Login';
-// import Registration from './src/pages/Registration/Registration';
-import MainRouter from '../src/components/MainRouter/MainRouter';
-
-import { COLORS } from '../src/constants/theme';
-// import routes from './constants/routes';
-
-const Stack = createNativeStackNavigator();
-
-const HelloWorldScreen = () => {
-  return (
-    <View style={styles.content}>
-      <View style={styles.card}>
-        <Text style={styles.title}>Hello World</Text>
-      </View>
-    </View>
-  );
-};
 
 function Index() {
   const dispatch = useAppDispatch();
   const isAuth = useAppSelector((state) => state.userReducer.isAuthorized);
-
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -54,21 +35,12 @@ function Index() {
     );
   }
 
-  return (
-    <View style={styles.main}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {isAuth || true ? ( // TODO remove || true
-          <Stack.Screen name="Main" component={MainRouter} />
-        ) : (
-          <>
-            {/* <Stack.Screen name={routes.login} component={Login} />
-              <Stack.Screen name={routes.registration} component={Registration} /> */}
-            <Stack.Screen name={'test'} component={HelloWorldScreen} />
-          </>
-        )}
-      </Stack.Navigator>
-    </View>
-  );
+  if (isAuth || true) {
+    // TODO remove || true when login and registration pages are ready
+    return <Redirect href={routes.movies} />;
+  }
+
+  // return <Redirect href="/login" />;
 }
 
 const styles = StyleSheet.create({
@@ -79,39 +51,6 @@ const styles = StyleSheet.create({
   centered: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  // Стили для плейсхолдера
-
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  card: {
-    backgroundColor: COLORS.bgSecondary,
-    width: '100%',
-    maxWidth: 300,
-    paddingVertical: 40,
-    paddingHorizontal: 20,
-    borderRadius: 20,
-    alignItems: 'center',
-
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: COLORS.primary,
-    marginBottom: 10,
-    fontFamily: 'System',
   },
 });
 

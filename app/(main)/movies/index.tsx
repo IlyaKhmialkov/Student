@@ -1,4 +1,4 @@
-import { Href, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -12,8 +12,9 @@ import Item from '../../../src/components/Item/Item';
 import Pagination from '../../../src/components/Pagination/Pagination';
 // import SearchForm from '../../../src/components/SearchForm/SearchForm';
 // import Sorting from '../../../src/components/Sorting/Sorting';
-import routes from '../../../src/constants/routes';
+import routes from '@/src/constants/routes';
 import sortOptions from '../../../src/constants/sortOptions';
+import { COLORS, FONTS } from '../../../src/constants/theme';
 import useAppSelector from '../../../src/hooks/useAppSelector';
 import imageAPI from '../../../src/services/imageAPI';
 import serverAPI from '../../../src/services/serverAPI';
@@ -24,8 +25,6 @@ import {
   changeMoviesSortOrder,
   resetMoviesPage,
 } from '../../../src/store/slices/searchSlice';
-
-import { COLORS, FONTS } from '../../../src/constants/theme';
 import {
   addMovieToFavorites,
   removeMovieFromFavorites,
@@ -81,7 +80,7 @@ const Movies = () => {
   };
 
   const unathorizedCallback = () => {
-    router.push(routes.login as Href);
+    // router.push(routes.login);
   };
 
   const handleChangeSearch = (search: string) => {
@@ -99,7 +98,7 @@ const Movies = () => {
   };
 
   const handleNavigateToMovie = (id: number) => {
-    router.push(`${routes.movies}/${id}` as Href);
+    router.push(`${routes.movies}/${id}`);
   };
 
   const renderHeader = () => (

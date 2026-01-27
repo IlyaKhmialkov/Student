@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native';
+import { Href, useRouter } from 'expo-router';
 import {
   Modal,
   StyleSheet,
@@ -24,7 +24,7 @@ interface IProps {
 
 const BurgerMenu = ({ toggleBurgerMenu, isBurgerMenuOpened }: IProps) => {
   const dispatch = useAppDispatch();
-  const navigation = useNavigation<any>();
+  const router = useRouter();
   const isAuth = useAppSelector((state) => state.userReducer.isAuthorized);
 
   const logout = () => {
@@ -36,7 +36,7 @@ const BurgerMenu = ({ toggleBurgerMenu, isBurgerMenuOpened }: IProps) => {
 
   const navigateTo = (route: string) => {
     toggleBurgerMenu();
-    navigation.navigate(route);
+    router.push(route as Href);
   };
 
   return (
