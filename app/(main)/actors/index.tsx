@@ -1,8 +1,3 @@
-import { useDispatch } from 'react-redux';
-import Item from '../../../src/components/Item/Item';
-import Pagination from '../../../src/components/Pagination/Pagination';
-// import SearchForm from '../../../../src/components/SearchForm/SearchForm';
-// import Sorting from '../../../../src/components/Sorting/Sorting';
 import routes from '@/src/constants/routes';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
@@ -13,6 +8,11 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useDispatch } from 'react-redux';
+import Item from '../../../src/components/Item/Item';
+import Pagination from '../../../src/components/Pagination/Pagination';
+import SearchForm from '../../../src/components/SearchForm/SearchForm';
+import Sorting from '../../../src/components/Sorting/Sorting';
 import sortOptions from '../../../src/constants/sortOptions';
 import { COLORS, FONTS } from '../../../src/constants/theme';
 import useAppSelector from '../../../src/hooks/useAppSelector';
@@ -104,19 +104,18 @@ const Actors = () => {
   };
 
   const renderHeader = () => (
-    <View>
-      {/* <SearchForm
-          handleChangeQuery={handleChangeSearch}
-          currentSearchValue={params.search}
-        />
-
-        <Sorting
-          sortOptions={sortOptions.actors.map((elem) => elem.title)}
-          currentSortOptionIndex={currentSortOptionIndex}
-          handleChangeSorting={handleChangeSorting}
-        /> */}
-
+    <View style={styles.headerContainer}>
       <Text style={styles.header}>Actors</Text>
+      <SearchForm
+        handleChangeQuery={handleChangeSearch}
+        currentSearchValue={params.search}
+      />
+
+      <Sorting
+        sortOptions={sortOptions.actors.map((elem) => elem.title)}
+        currentSortOptionIndex={currentSortOptionIndex}
+        handleChangeSorting={handleChangeSorting}
+      />
     </View>
   );
 
@@ -177,14 +176,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.bgPrimary,
   },
+  headerContainer: {
+    marginBottom: 20,
+  },
   wrapper: {
-    paddingVertical: 20,
     paddingHorizontal: 20,
     paddingBottom: 20,
   },
   header: {
-    marginTop: 40,
-    marginBottom: 20,
+    marginTop: 25,
     fontSize: FONTS.sizeSubheading,
     textAlign: 'center',
     color: COLORS.primary,

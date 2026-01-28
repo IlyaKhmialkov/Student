@@ -1,3 +1,4 @@
+import routes from '@/src/constants/routes';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
@@ -10,9 +11,8 @@ import {
 import { useDispatch } from 'react-redux';
 import Item from '../../../src/components/Item/Item';
 import Pagination from '../../../src/components/Pagination/Pagination';
-// import SearchForm from '../../../src/components/SearchForm/SearchForm';
-// import Sorting from '../../../src/components/Sorting/Sorting';
-import routes from '@/src/constants/routes';
+import SearchForm from '../../../src/components/SearchForm/SearchForm';
+import Sorting from '../../../src/components/Sorting/Sorting';
 import sortOptions from '../../../src/constants/sortOptions';
 import { COLORS, FONTS } from '../../../src/constants/theme';
 import useAppSelector from '../../../src/hooks/useAppSelector';
@@ -102,21 +102,20 @@ const Movies = () => {
   };
 
   const renderHeader = () => (
-    <View>
-      {/* <SearchForm
+    <View style={styles.headerContainer}>
+      <Text style={styles.header}>Movies</Text>
+      <SearchForm
         handleChangeQuery={handleChangeSearch}
         currentSearchValue={params.search}
-      /> */}
+      />
 
-      <View style={styles.sortingWrapper}>
-        {/* <Sorting
+      <View>
+        <Sorting
           sortOptions={sortOptions.movies.map((elem) => elem.title)}
           currentSortOptionIndex={currentSortOptionIndex}
           handleChangeSorting={handleChangeSorting}
-        /> */}
+        />
       </View>
-
-      <Text style={styles.header}>Movies</Text>
     </View>
   );
 
@@ -165,20 +164,18 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.bgPrimary,
   },
   wrapper: {
-    paddingVertical: 20,
     paddingHorizontal: 20,
+    paddingBottom: 20,
+  },
+  headerContainer: {
+    marginBottom: 20,
   },
   header: {
-    marginTop: 40,
-    marginBottom: 20,
+    marginTop: 25,
     fontSize: FONTS.sizeSubheading,
     textAlign: 'center',
     color: COLORS.primary,
     fontFamily: 'Poppins-Bold',
-  },
-  sortingWrapper: {
-    zIndex: 10,
-    marginVertical: 10,
   },
   columnWrapper: {
     justifyContent: 'space-between',

@@ -155,12 +155,7 @@ const DetailedMovie = () => {
                       <Text
                         style={styles.link}
                         onPress={() =>
-                          // router.push(
-                          //   `${routes.directors}/${director.id}`,
-
-                          // )
-
-                          console.log('hi')
+                          router.push(`${routes.directors}/${director.id}`)
                         }
                       >
                         {`${director.name} ${director.surname}`}
