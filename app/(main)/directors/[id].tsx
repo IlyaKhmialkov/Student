@@ -93,7 +93,7 @@ const DetailedDirector = () => {
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace(routes.directors as any);
+      router.replace(routes.directors);
     }
   };
 
